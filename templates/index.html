@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>AI SQL Builder</title>
+  <script src="https://unpkg.com/htmx.org@1.9.10"></script>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Consolas', monospace; background: #0d0d1a; color: #c0c0e0; min-height: 100vh; padding: 40px 20px; }
+    .container { max-width: 800px; margin: 0 auto; }
+    h1 { font-size: 1.8rem; color: #6080ff; margin-bottom: 6px; }
+    p { color: #6060a0; margin-bottom: 28px; font-size: 0.9rem; }
+    label { display: block; font-size: 0.75rem; letter-spacing: 2px; color: #6060a0; margin-bottom: 6px; margin-top: 16px; }
+    input, textarea { width: 100%; background: #131328; border: 1px solid #2a2a50; color: #c0c0e0; padding: 12px; border-radius: 6px; font-family: inherit; font-size: 0.9rem; }
+    textarea { height: 120px; resize: vertical; }
+    input:focus, textarea:focus { outline: none; border-color: #4050cc; }
+    button { margin-top: 20px; background: #3040bb; color: white; border: none; padding: 14px 28px; border-radius: 6px; cursor: pointer; font-family: inherit; font-size: 1rem; letter-spacing: 1px; }
+    button:hover { background: #4050cc; }
+    #result { margin-top: 24px; }
+    .htmx-request button { opacity: 0.6; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🗄️ AI SQL Builder</h1>
+    <p>Describe what data you need in plain English — get SQL instantly.</p>
+    <form hx-post="/generate" hx-target="#result" hx-indicator="#btn">
+      <label>ANTHROPIC API KEY</label>
+      <input type="password" name="api_key" placeholder="sk-ant-..." required />
+      <label>DATABASE SCHEMA</label>
+      <textarea name="schema" placeholder="users(id, name, email, created_at)&#10;orders(id, user_id, product, amount, date)&#10;products(id, name, price, category)" required></textarea>
+      <label>YOUR QUESTION IN PLAIN ENGLISH</label>
+      <input name="question" placeholder="Show me the top 10 customers by total order value in 2024" required />
+      <button id="btn" type="submit">Generate SQL →</button>
+    </form>
+    <div id="result"></div>
+  </div>
+</body>
+</html>
